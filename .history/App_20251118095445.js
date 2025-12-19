@@ -1,0 +1,28 @@
+const express = require("express");
+const app = express();
+
+// Tableau vide pour tester "No users found"
+const users = [];
+
+app.get("/Hello", (req, res) => {
+  res.send("Hello");
+});
+//-------------GET-----------//
+app.get("/", (req, res) => {
+  res.send("ISG is good");
+});
+
+app.get("/users", (req, res) => {
+  if (users.length === 0) {
+    return res.status(404).send("No users found");
+  }
+  res.status(200).send(users);
+});
+
+const PORT = 3000;
+//--------------POST---------------//
+app.post("/users",(req,res)=>{
+    users.push(req.body)
+    res.status(201).send("user")
+})
+app.listen(PORT, () => console.log(`serveur en marche sur ${PORT}`));
